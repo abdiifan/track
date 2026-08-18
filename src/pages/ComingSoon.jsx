@@ -4,12 +4,18 @@
 // (see MIGRATION_PLAN.md for the file-by-file mapping and order).
 export default function ComingSoon({ title, oldFile }) {
   return (
-    <div className="text-slate-500">
-      <h1 className="text-2xl font-semibold text-slate-800 mb-2">{title}</h1>
-      <p>
+    <div>
+      <div className="pb-4 mb-4 border-b border-border">
+        <h1 className="text-[1.4rem] font-extrabold tracking-tight text-blue">
+          {title}
+        </h1>
+      </div>
+      <p className="text-muted text-sm leading-relaxed">
         Not yet migrated — currently lives in{" "}
-        <code className="bg-slate-100 px-1 rounded">{oldFile}</code> in the
-        old app. See MIGRATION_PLAN.md.
+        <code className="bg-surface2 border border-border text-text px-1.5 py-0.5 rounded text-xs font-mono">
+          {oldFile}
+        </code>{" "}
+        in the old app. See MIGRATION_PLAN.md.
       </p>
     </div>
   );

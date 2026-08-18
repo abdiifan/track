@@ -100,18 +100,18 @@ export default function Dashboard() {
   }, [visibleRows]);
 
   if (loading || ref.loading) {
-    return <div className="text-slate-500">Loading dashboard…</div>;
+    return <div className="text-muted">Loading dashboard…</div>;
   }
   if (error || ref.error) {
     return (
-      <div className="text-danger">
+      <div className="text-red">
         Failed to load: {(error || ref.error).message}
       </div>
     );
   }
   if (!snapshotDate) {
     return (
-      <div className="text-slate-500">
+      <div className="text-muted">
         No stock snapshots yet — upload an inventory file to get started.
       </div>
     );
@@ -119,18 +119,21 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-baseline justify-between">
-        <h1 className="text-2xl font-semibold">Dashboard</h1>
-        <span className="text-sm text-slate-500">
+      <div className="flex items-baseline justify-between pb-4 border-b border-border">
+        <h1 className="text-[1.4rem] font-extrabold tracking-tight text-blue">
+          Dashboard
+        </h1>
+        <span className="text-[0.77rem] text-muted">
           Snapshot: {snapshotDate}
         </span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard label="Rows in view" value={visibleRows.length.toLocaleString()} />
-        <StatCard label="Total qty" value={totals.totalQty.toLocaleString()} />
+        <StatCard label="Rows in view" value={visibleRows.length.toLocaleString()} color="blue" />
+        <StatCard label="Total qty" value={totals.totalQty.toLocaleString()} color="green" />
         <StatCard
           label="Total value"
+          color="purple"
           value={totals.totalValue.toLocaleString(undefined, {
             style: "currency",
             currency: "USD",
@@ -139,24 +142,28 @@ export default function Dashboard() {
         />
       </div>
 
-      <div className="bg-white rounded border">
-        <div className="px-4 py-3 border-b font-medium">
+      <div className="bg-surface border border-border rounded-lg overflow-hidden">
+        <div className="px-4 py-3 border-b border-border font-bold text-sm text-text">
           Value by material group
         </div>
-        <table className="w-full text-sm">
+        <table className="w-full text-[0.77rem] border-collapse">
           <thead>
-            <tr className="text-left text-slate-500 border-b">
-              <th className="px-4 py-2">Group</th>
-              <th className="px-4 py-2 text-right">Value</th>
+            <tr>
+              <th className="px-4 py-[0.7rem] text-left bg-surface2 text-muted font-bold text-[0.62rem] uppercase tracking-[0.08em] border-b-2 border-border2">
+                Group
+              </th>
+              <th className="px-4 py-[0.7rem] text-right bg-surface2 text-muted font-bold text-[0.62rem] uppercase tracking-[0.08em] border-b-2 border-border2">
+                Value
+              </th>
             </tr>
           </thead>
           <tbody>
             {Object.entries(totals.byGroup)
               .sort((a, b) => b[1] - a[1])
               .map(([group, value]) => (
-                <tr key={group} className="border-b last:border-0">
-                  <td className="px-4 py-2">{group}</td>
-                  <td className="px-4 py-2 text-right">
+                <tr key={group} className="border-b border-border last:border-0 transition-colors hover:bg-blue/[0.08]">
+                  <td className="px-4 py-[0.55rem] text-text">{group}</td>
+                  <td className="px-4 py-[0.55rem] text-right font-mono text-blue">
                     {value.toLocaleString(undefined, {
                       style: "currency",
                       currency: "USD",
@@ -172,13 +179,24 @@ export default function Dashboard() {
   );
 }
 
-function StatCard({ label, value }) {
+const KPI_BAR_COLOR = {
+  blue: "bg-blue",
+  green: "bg-green",
+  amber: "bg-amber",
+  red: "bg-red",
+  purple: "bg-purple",
+};
+
+function StatCard({ label, value, color = "blue" }) {
   return (
-    <div className="bg-white rounded border p-4">
-      <div className="text-xs uppercase tracking-wide text-slate-500">
+    <div className="relative overflow-hidden bg-surface border border-border rounded-lg pl-5 pr-4 py-4 transition-all hover:-translate-y-0.5 hover:shadow-kpi-hover">
+      <span className={`absolute left-0 top-0 bottom-0 w-1 ${KPI_BAR_COLOR[color]}`} />
+      <div className="text-[0.62rem] font-bold uppercase tracking-[0.12em] text-muted mb-2">
         {label}
       </div>
-      <div className="text-2xl font-semibold mt-1">{value}</div>
+      <div className="font-mono text-xl font-semibold text-text leading-tight">
+        {value}
+      </div>
     </div>
   );
 }

@@ -1,7 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-body {
-  @apply bg-slate-50 text-slate-800;
+/* Dark theme palette lifted from the old app's style.css :root block, so
+   the React rebuild keeps the same look instead of resetting to Tailwind's
+   defaults mid-migration. Tailwind colors (bg-surface, text-muted, ...) in
+   tailwind.config.js read from these variables. */
+:root {
+  --bg:        #07090d;
+  --surface:   #0e1420;
+  --surface2:  #141c2b;
+  --surface3:  #1a2438;
+  --border:    #33486a;
+  --border2:   #43597f;
+  --text:      #dce8f5;
+  --muted:     #7a9ab8;
+  --dim:       #4a6275;
+
+  --blue:      #3d94e0;
+  --blue-soft: #1b4a70;
+  --blue-glow: rgba(61,148,224,0.22);
+  --green:     #30a85f;
+  --amber:     #d4872a;
+  --red:       #e04545;
+  --purple:    #9471d6;
+
+  --accent-glow: rgba(61,148,224,0.14);
+
+  --sidebar-w: 256px;
+  --sidebar-stripe: linear-gradient(180deg, #3d94e0 0%, #9471d6 100%);
+
+  --app-font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
 }
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-text;
+  font-family: var(--app-font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
