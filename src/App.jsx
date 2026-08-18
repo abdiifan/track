@@ -5,9 +5,6 @@ import LoginPage from "@/pages/LoginPage";
 import Dashboard from "@/pages/Dashboard";
 import ComingSoon from "@/pages/ComingSoon";
 
-// Old auth.js showed a full-page overlay to signed-out visitors and kept
-// the sidebar/app hidden behind it. Same behavior here, just as a route
-// guard instead of DOM show/hide.
 function RequireAuth({ children }) {
   const { session, loading } = useAuth();
   if (loading) return <div className="p-8 text-slate-500">Loading…</div>;
@@ -15,8 +12,13 @@ function RequireAuth({ children }) {
   return children;
 }
 
-// Old-file mapping kept explicit here so it's obvious what each route still
-// needs to absorb from the vanilla-JS version.
+function RedirectIfAuthed({ children }) {
+  const { session, loading } = useAuth();
+  if (loading) return <div className="p-8 text-slate-500">Loading…</div>;
+  if (session) return <Navigate to="/dashboard" replace />;
+  return children;
+}
+
 const COMING_SOON_ROUTES = [
   { path: "/pending-dispatch", title: "Pending Dispatch", oldFile: "pending-dispatch.js" },
   { path: "/transit", title: "Stock in Transit", oldFile: "script.js" },
@@ -37,7 +39,14 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/login" element={<LoginPage />} />
+          <Route
+            path="/login"
+            element={
+              <RedirectIfAuthed>
+                <LoginPage />
+              </RedirectIfAuthed>
+            }
+          />
           <Route
             path="/"
             element={
